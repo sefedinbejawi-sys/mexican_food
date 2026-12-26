@@ -3,7 +3,6 @@ import { ClipboardList, HandPlatter, Minus, Plus, QrCode, Trash2, X } from 'luci
 import { useApp, type TableResolution } from '../../context/AppContext';
 import { formatDZD, tText, UI_STRINGS } from '../../i18n/translations';
 import { CustomerOrderReview } from './CustomerOrderReview';
-import { WALKIN_ORDER_TOKEN } from '../../services/supabaseService';
 
 interface SelectionDrawerProps {
   open: boolean;
@@ -30,6 +29,7 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
 
   const dict = UI_STRINGS[lang];
   const [reviewing, setReviewing] = useState(false);
+  const canSubmitOnline = tableResolution.status === 'active' && Boolean(tableToken);
 
   useEffect(() => {
     if (!open) return;
@@ -74,12 +74,12 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
-          {reviewing ? (
+          {reviewing && canSubmitOnline ? (
             <CustomerOrderReview
               lang={lang}
               items={selection}
-              tableLabel={tableResolution.table ? `${tableResolution.table.code} · ${tText(tableResolution.table.label, lang)}` : (lang === "ar" ? "طلب حضوري · بدون طاولة" : lang === "fr" ? "Sur place · sans table" : "Walk-in · no table")}
-              tableToken={tableToken || (tableResolution.status === 'none' ? WALKIN_ORDER_TOKEN : '')}
+              tableLabel={tableResolution.table ? `${tableResolution.table.code} · ${tText(tableResolution.table.label, lang)}` : "—"}
+              tableToken={tableToken}
               onOrderSubmitted={() => { clearSelection(); setReviewing(false); onClose(); }}
               onBack={() => setReviewing(false)}
             />
@@ -88,7 +88,7 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
           {tableResolution.status === 'none' && (
             <div className="rounded-xl bg-[#176B3A]/10 border border-[#176B3A]/40 px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-emerald-200">
               <HandPlatter className="w-4 h-4 shrink-0" />
-              <span>{lang === 'ar' ? 'طلب حضوري داخل المطعم · بدون طاولة' : lang === 'fr' ? 'Commande sur place · sans table' : 'In-restaurant order · no table'}</span>
+              <span>{lang === 'ar' ? 'هذه قائمة اختياراتك فقط. اعرضها على النادل لإتمام الطلب داخل المطعم.' : lang === 'fr' ? 'Votre sélection uniquement. Montrez-la au serveur pour finaliser sur place.' : 'Your selection only. Show it to the waiter to place the order in person.'}</span>
             </div>
           )}
           {tableResolution.status === 'active' && tableResolution.table && (
@@ -234,14 +234,19 @@ export const SelectionDrawer: React.FC<SelectionDrawerProps> = ({
               <span className="font-mono-num text-[#F3E8D0]">{formatDZD(selectionSubtotal, lang)}</span>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setReviewing(true)}
-              disabled={tableResolution.status !== 'active' && tableResolution.status !== 'none'}
-              className="w-full min-h-[48px] rounded-xl bg-[#176B3A] hover:bg-[#145A31] disabled:bg-white/10 disabled:text-white/40 text-white text-sm font-bold cursor-pointer disabled:cursor-not-allowed"
-            >
-              {lang === 'ar' ? 'مراجعة الطلب' : lang === 'fr' ? 'Vérifier la commande' : 'Review order'}
-            </button>
+            {canSubmitOnline ? (
+              <button
+                type="button"
+                onClick={() => setReviewing(true)}
+                className="w-full min-h-[48px] rounded-xl bg-[#176B3A] hover:bg-[#145A31] text-white text-sm font-bold cursor-pointer"
+              >
+                {lang === 'ar' ? 'مراجعة وتأكيد الطلب' : lang === 'fr' ? 'Vérifier et confirmer' : 'Review and confirm order'}
+              </button>
+            ) : tableResolution.status === 'none' ? (
+              <div className="rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-3 py-3 text-center text-xs leading-6 text-[#F3E8D0]">
+                {lang === 'ar' ? 'لا يمكن إرسال الطلب من هذا الرابط. اعرض اختياراتك على النادل ليقوم بتسجيلها.' : lang === 'fr' ? 'La commande ne peut pas être envoyée depuis ce lien. Montrez votre sélection au serveur.' : 'Orders cannot be sent from this link. Show your selection to the waiter.'}
+              </div>
+            ) : null}
             {tableResolution.status !== 'active' && tableResolution.status !== 'none' && (
               <p className="text-[11px] text-amber-200/80 text-center">
                 {lang === 'ar' ? 'تعذر تحديد مكان الطلب. حدّث الصفحة وحاول مجدداً.' : lang === 'fr' ? 'Impossible de déterminer le lieu de la commande. Actualisez la page.' : 'Unable to determine the order location. Refresh and try again.'}
