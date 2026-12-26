@@ -514,8 +514,6 @@ export async function issueTableQrToken(tableCode: string): Promise<string> {
   return data;
 }
 
-export const WALKIN_ORDER_TOKEN = 'MF39-WALKIN-ORDERING-TOKEN-2026-INSIDE-ONLY';
-
 export async function submitDineInOrder(tableToken: string, items: import('../types/restaurant').SelectionItem[], idempotencyKey: string): Promise<{ orderId: string; orderNumber: number; status: string; total: number; replayed: boolean }> {
   if (!tableToken || tableToken.length < 32) throw new Error('امسح رمز QR الأصلي للطاولة قبل تأكيد الطلب.');
   const payload = items.map((item) => ({
