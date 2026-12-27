@@ -1,38 +1,17 @@
 .mf39-menu-shell {
   background:
-    radial-gradient(ellipse at 12% 18%, rgba(232,74,39,.12), transparent 34%),
-    radial-gradient(ellipse at 88% 54%, rgba(245,158,11,.075), transparent 36%),
+    radial-gradient(ellipse at 12% 18%, rgba(232,74,39,.17), transparent 34%),
+    radial-gradient(ellipse at 88% 54%, rgba(245,158,11,.11), transparent 36%),
+    radial-gradient(ellipse at 52% 92%, rgba(232,74,39,.08), transparent 38%),
     linear-gradient(180deg,#0b0908 0%,#100c0a 52%,#0b0908 100%) !important;
+  background-size:150% 150%,150% 150%,150% 150%,100% 100% !important;
+  animation:mf39-ambient-background 22s ease-in-out infinite alternate;
 }
-.mf39-menu-shell::before,
-.mf39-menu-shell::after {
-  content:"";
-  position:fixed;
-  z-index:-1;
-  pointer-events:none;
-  inset:-18%;
-  opacity:.45;
-}
-.mf39-menu-shell::before {
-  background:
-    radial-gradient(ellipse at 22% 34%,rgba(232,74,39,.16),transparent 27%),
-    radial-gradient(ellipse at 78% 72%,rgba(241,198,109,.10),transparent 25%);
-  filter:blur(42px);
-  animation:mf39-ambient-drift 24s ease-in-out infinite alternate;
-}
-.mf39-menu-shell::after {
-  background:linear-gradient(115deg,transparent 28%,rgba(255,176,91,.025) 48%,transparent 68%);
-  transform:translateX(-18%);
-  animation:mf39-ambient-glow 18s ease-in-out infinite alternate;
-}
-@keyframes mf39-ambient-drift {
-  from { transform:translate3d(-1.5%,0,0) scale(.98); }
-  to { transform:translate3d(1.5%,2%,0) scale(1.04); }
-}
-@keyframes mf39-ambient-glow {
-  from { transform:translateX(-18%); opacity:.35; }
-  to { transform:translateX(18%); opacity:.8; }
+@keyframes mf39-ambient-background {
+  0% { background-position:0% 0%,100% 20%,40% 100%,0 0%; }
+  50% { background-position:35% 22%,65% 48%,70% 75%,0 0%; }
+  100% { background-position:70% 10%,20% 80%,10% 55%,0 0%; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .mf39-menu-shell::before,.mf39-menu-shell::after { animation:none!important; }
+  .mf39-menu-shell { animation:none!important; }
 }
