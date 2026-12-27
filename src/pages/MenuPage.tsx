@@ -12,6 +12,7 @@ import { BrandLogo } from '../components/common/BrandLogo';
 import { ProductDetailModal } from '../components/menu/ProductDetailModal';
 import { SelectionDrawer } from '../components/menu/SelectionDrawer';
 import type { Product } from '../types/restaurant';
+import './MenuAtmosphere.css';
 
 function ingredientSearchText(value: Product['ingredients'], lang: 'ar' | 'fr' | 'en'): string {
   if (typeof value === 'string') return value.toLowerCase();
@@ -101,7 +102,7 @@ export const MenuPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-[#101010] text-white flex flex-col">
+    <div className="mf39-menu-shell relative isolate min-h-dvh bg-[#101010] text-white flex flex-col">
       <a
         href="#catalog"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-[#F59E0B] focus:text-black focus:font-bold focus:text-sm"
