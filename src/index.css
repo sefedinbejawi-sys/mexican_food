@@ -925,3 +925,169 @@ body { background-image: radial-gradient(ellipse at 50% -25%, rgba(232,74,39,.08
  .mf39-welcome-screen__title-main,.mf39-welcome-screen__title-number { opacity:1; animation:none; filter:none; transform:none; }
  .mf39-welcome-screen__title-main::after { transform:scaleX(1); animation:none; }
 }
+
+
+/* Responsive quality pass — 320px through ultrawide / 4K */
+:root {
+  --mf39-page-gutter: clamp(.75rem, 2.2vw, 2rem);
+  --mf39-content-max: 100rem;
+  --mf39-dialog-gutter: clamp(.75rem, 3vw, 1.5rem);
+}
+html, body, #root {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 320px;
+}
+body { overflow-x: clip; }
+#root { overflow-x: clip; }
+main, header, footer, section, article, aside, form, fieldset { min-inline-size: 0; }
+.container-fluid {
+  inline-size: min(100%, var(--mf39-content-max));
+  margin-inline: auto;
+  padding-inline: var(--mf39-page-gutter);
+}
+img, video, iframe, canvas {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+:where(input, select, textarea, button) { max-inline-size: 100%; }
+:where(input, select, textarea) {
+  min-inline-size: 0;
+  font-size: max(1rem, 16px);
+}
+:where(button, a, [role="button"]) {
+  min-block-size: 44px;
+  min-inline-size: 0;
+}
+:where(p, h1, h2, h3, h4, label, td, th, a, button, span) {
+  overflow-wrap: anywhere;
+}
+:where(table) {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+:where(dialog, [role="dialog"]) {
+  max-inline-size: calc(100vw - 2 * var(--mf39-dialog-gutter));
+  max-block-size: calc(100dvh - 2 * var(--mf39-dialog-gutter) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+:where([role="dialog"]) > :where(div, section, article, aside) {
+  min-inline-size: 0;
+}
+:where(.overflow-x-auto, [data-table-scroll]) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+:where(.overflow-x-auto) table { min-inline-size: 36rem; }
+:where(.fixed.inset-0[role="dialog"]) {
+  padding: max(.5rem, env(safe-area-inset-top)) var(--mf39-dialog-gutter) max(.5rem, env(safe-area-inset-bottom));
+}
+:where(.fixed.inset-0[role="dialog"]) > :where(div, section, article, aside) {
+  max-block-size: 100%;
+  overflow-y: auto;
+}
+:where(.fixed.inset-0) > aside {
+  max-block-size: 100dvh;
+  padding-block-end: env(safe-area-inset-bottom);
+  min-inline-size: 0;
+}
+:where(.fixed.inset-0) > aside > :where(div.overflow-y-auto) {
+  min-block-size: 0;
+  overscroll-behavior: contain;
+}
+:where(.grid) > *, :where(.flex) > * { min-inline-size: 0; }
+:where(.grid) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+:where(.flex-wrap) { flex-wrap: wrap; }
+:where(.min-w-0) { min-inline-size: 0 !important; }
+:where(.whitespace-nowrap) { max-inline-size: 100%; }
+:where(.whitespace-nowrap) { overflow-wrap: normal; }
+
+/* Customer menu and product layouts */
+#catalog { inline-size: 100%; }
+#catalog > .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: stretch;
+}
+#catalog [role="tablist"] { max-inline-size: 100%; overscroll-behavior-inline: contain; }
+.mf39-reels, .mf39-reels-feed { max-inline-size: 100%; }
+.mf39-welcome-screen { min-block-size: min(100dvh, 60rem); }
+.mf39-welcome-screen > div { min-inline-size: 0; }
+.mf39-welcome-screen__title { max-inline-size: 100%; overflow-wrap: anywhere; }
+:where(.aspect-\[4\/3\], .aspect-square, .aspect-video) { overflow: hidden; }
+:where(.aspect-\[4\/3\], .aspect-square, .aspect-video) > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Staff / admin navigation: bottom dock on narrow phones, rail on wider screens */
+@media (max-width: 639px) {
+  :root { --mf39-page-gutter: clamp(.75rem, 3.5vw, 1rem); }
+  [data-admin-shell] { min-block-size: 100dvh; }
+  [data-admin-sidebar] { display: none !important; }
+  [data-admin-bottom-nav] {
+    display: flex !important;
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 40;
+    inline-size: 100%;
+    padding-block-end: max(.5rem, env(safe-area-inset-bottom));
+  }
+  [data-admin-content] { inline-size: 100%; min-inline-size: 0; }
+  [data-admin-content] main { padding-inline: var(--mf39-page-gutter); }
+  #catalog > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mf39-hero__stage { grid-template-columns: minmax(0, 1fr); }
+  .mf39-hero__visual { min-block-size: clamp(14rem, 60vw, 23rem); }
+  .mf39-first-visit__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where(.fixed.inset-0) > aside {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: 100dvh;
+    border-radius: 0;
+  }
+  :where(.fixed.inset-0) { align-items: stretch; }
+}
+@media (max-width: 380px) {
+  #catalog > .grid { grid-template-columns: minmax(0, 1fr); }
+  .mf39-welcome-screen > div { padding-inline: .875rem; }
+  .mf39-hero__title { font-size: clamp(2.65rem, 14vw, 3.5rem); }
+  .mf39-hero__actions > * { flex: 1 1 100%; }
+  [data-admin-bottom-nav] { gap: .15rem; }
+  [data-admin-bottom-nav] :where(button, a) { padding-inline: .35rem; }
+}
+@media (min-width: 640px) {
+  [data-admin-sidebar] { display: flex; }
+  [data-admin-bottom-nav] { display: none !important; }
+}
+@media (min-width: 768px) {
+  :root { --mf39-page-gutter: clamp(1.25rem, 2.2vw, 2rem); }
+  #catalog > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+}
+@media (min-width: 1024px) {
+  :root { --mf39-content-max: 100rem; }
+  #catalog > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+}
+@media (min-width: 1280px) {
+  :root { --mf39-content-max: 108rem; }
+}
+@media (min-width: 1536px) {
+  :root { --mf39-content-max: 112rem; --mf39-page-gutter: 2.5rem; }
+  #catalog > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+}
+@media (min-width: 1920px) {
+  :root { --mf39-content-max: 116rem; }
+  body { font-size: clamp(1rem, .25vw + .85rem, 1.2rem); }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .mf39-welcome-screen { min-block-size: auto; }
+  .mf39-welcome-screen > div { padding-block: 1rem; }
+  .mf39-welcome-screen__title { font-size: clamp(2rem, 7vh, 3.5rem); }
+  :where(.fixed.inset-0) > aside { block-size: 100dvh; }
+}
+@supports not (overflow: clip) {
+  html, body, #root { overflow-x: hidden; }
+}
