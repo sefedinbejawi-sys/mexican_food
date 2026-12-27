@@ -119,23 +119,34 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       >
         {/* Product photography: dedicated upper stage keeps the full dish visible on phones */}
         <div className="absolute inset-0 bg-[#090909]">
-          <div className="absolute inset-x-0 top-0 h-[52dvh] overflow-hidden bg-[#090909]">
-            <ProductVisual
-              src={images[selectedImageIdx] || product.imageUrl}
-              alt=""
-              categoryId={product.categoryId}
-              className="absolute inset-0 !h-full !w-full !object-cover blur-2xl scale-110 opacity-40"
-            />
-            <div className="absolute inset-0 bg-black/15" />
-            <ProductVisual
-              src={images[selectedImageIdx] || product.imageUrl}
-              alt={tText(product.name, lang)}
-              categoryId={product.categoryId}
-              className="absolute inset-0 z-[1] !h-full !w-full !object-contain px-3 pt-20 pb-3"
-            />
+          <div className={`absolute inset-x-0 top-0 ${images.length ? "h-[42dvh] sm:h-[48dvh]" : "h-[24dvh] sm:h-[28dvh]"} overflow-hidden bg-[#090909]`}>
+            {images.length > 0 ? (
+              <>
+                <ProductVisual
+                  src={images[selectedImageIdx]}
+                  alt=""
+                  categoryId={product.categoryId}
+                  className="absolute inset-0 !h-full !w-full !object-cover blur-2xl scale-110 opacity-40"
+                />
+                <div className="absolute inset-0 bg-black/15" />
+                <ProductVisual
+                  src={images[selectedImageIdx]}
+                  alt={tText(product.name, lang)}
+                  categoryId={product.categoryId}
+                  className="absolute inset-0 z-[1] !h-full !w-full !object-contain px-3 pt-20 pb-3"
+                />
+              </>
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(232,74,39,.13),transparent_65%)]">
+                <div className="rounded-2xl border border-white/10 bg-black/30 px-5 py-3 text-center backdrop-blur">
+                  <span className="block text-xs font-bold tracking-[.2em] text-[#D4AF37]">MEXICAN FOOD 39</span>
+                  <span className="mt-1 block text-xs text-white/55">{lang === 'ar' ? 'تفاصيل المنتج' : lang === 'fr' ? 'Détails du produit' : 'Product details'}</span>
+                </div>
+              </div>
+            )}
             <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-b from-black/45 via-transparent to-black/10" />
           </div>
-          <div className="absolute inset-x-0 top-[48dvh] bottom-0 z-[2] pointer-events-none bg-gradient-to-b from-transparent via-[#090909]/45 to-[#090909]" />
+          <div className={`absolute inset-x-0 ${images.length ? "top-[40dvh] sm:top-[46dvh]" : "top-[22dvh] sm:top-[26dvh]"} bottom-0 z-[2] pointer-events-none bg-gradient-to-b from-transparent via-[#090909]/45 to-[#090909]" />
           <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-32 bg-gradient-to-b from-black/45 to-transparent" />
           <div className="absolute top-[max(1rem,env(safe-area-inset-top))] inset-x-4 flex items-center justify-between">
             <button
@@ -175,7 +186,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         </div>
 
         {/* Scrollable Details */}
-        <div className="absolute inset-x-0 top-[48dvh] bottom-[88px] z-10 overflow-y-auto overscroll-contain rounded-t-[30px] border-t border-white/15 bg-[#101010]/94 px-5 pb-6 pt-4 shadow-[0_-18px_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:bottom-[96px] sm:mx-auto sm:max-w-2xl sm:rounded-[28px] sm:border space-y-4 sm:space-y-5">
+        <div className={`absolute inset-x-0 ${images.length ? "top-[40dvh] sm:top-[46dvh]" : "top-[22dvh] sm:top-[26dvh]"} bottom-[max(88px,calc(72px+env(safe-area-inset-bottom)))] z-10 overflow-y-auto overscroll-contain rounded-t-[30px] border-t border-white/15 bg-[#101010]/94 px-5 pb-6 pt-4 shadow-[0_-18px_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:bottom-[96px] sm:mx-auto sm:max-w-2xl sm:rounded-[28px] sm:border space-y-4 sm:space-y-5`}>
           <div>
             <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#BDBDBD] mb-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] border border-white/[0.08] px-3 py-1.5 font-mono-num">
