@@ -34,22 +34,18 @@ export default function App() {
               <Routes>
                 <Route path="/offline" element={<OfflinePage />} />
                 <Route path="/" element={<AdminPage />} />
-                <Route path="/admin" element={<Navigate to="/" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             ) : isWaiterHost ? (
               <Routes>
                 <Route path="/offline" element={<OfflinePage />} />
                 <Route path="/" element={<WaiterPage />} />
-                <Route path="/waiter" element={<Navigate to="/" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             ) : (
               <Routes>
                 <Route path="/" element={<Navigate to="/menu" replace />} />
                 <Route path="/menu" element={<MenuPage />} />
-                <Route path="/admin" element={<AdminPage />} />
-                <Route path="/waiter" element={<WaiterPage />} />
                 <Route path="/offline" element={<OfflinePage />} />
                 <Route path="*" element={<Navigate to="/menu" replace />} />
               </Routes>
