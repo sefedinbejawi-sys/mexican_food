@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
@@ -32,6 +32,46 @@ export default function App() {
   const hostname = window.location.hostname.toLowerCase();
   const isAdminHost = hostname === 'admin.mexican-food39.myeloued.com';
   const isWaiterHost = hostname === 'waiter.mexican-food39.myeloued.com';
+
+  useEffect(() => {
+    if (!isAdminHost && !isWaiterHost) return;
+
+    const app = isAdminHost
+      ? {
+          title: 'MEXICAN FOOD 39 | تطبيق الإدارة',
+          manifest: '/admin.webmanifest',
+          icon: '/mf39-admin-app-icon.svg',
+          theme: '#8c160d',
+        }
+      : {
+          title: 'MEXICAN FOOD 39 | تطبيق النادل',
+          manifest: '/waiter.webmanifest',
+          icon: '/mf39-waiter-app-icon.svg',
+          theme: '#087331',
+        };
+
+    document.title = app.title;
+
+    let manifestLink = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    if (!manifestLink) {
+      manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      document.head.appendChild(manifestLink);
+    }
+    manifestLink.href = app.manifest;
+
+    let iconLink = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!iconLink) {
+      iconLink = document.createElement('link');
+      iconLink.rel = 'icon';
+      document.head.appendChild(iconLink);
+    }
+    iconLink.type = 'image/svg+xml';
+    iconLink.href = app.icon;
+
+    const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = app.theme;
+  }, [isAdminHost, isWaiterHost]);
 
   return (
     <ErrorBoundary>

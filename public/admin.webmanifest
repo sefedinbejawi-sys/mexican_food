@@ -1,15 +1,15 @@
 {
   "id": "/",
-  "name": "MEXICAN FOOD 39 – لوحة التحكم",
-  "short_name": "MF39 الإدارة",
-  "description": "تطبيق إدارة المطعم",
-  "start_url": "/admin",
+  "name": "MEXICAN FOOD 39 – تطبيق الإدارة",
+  "short_name": "MF39 Admin",
+  "description": "تطبيق إدارة مطعم MEXICAN FOOD 39",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#101010",
-  "theme_color": "#101010",
+  "background_color": "#170606",
+  "theme_color": "#8c160d",
   "icons": [
-    {"src": "/mf39-admin-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {"src": "/mf39-admin-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
