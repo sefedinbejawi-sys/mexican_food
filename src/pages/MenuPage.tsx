@@ -350,7 +350,7 @@ export const MenuPage: React.FC = () => {
         </div>
       </footer>
 
-      </>)}\n\n      {/* Modals & Drawers */}
+      </>)}      {/* Modals & Drawers */}
       <ProductDetailModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
