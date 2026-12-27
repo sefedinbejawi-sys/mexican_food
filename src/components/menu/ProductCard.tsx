@@ -33,7 +33,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, categoryName,
       aria-label={`${tText(product.name, lang)} — ${formatDZD(price, lang)}`}
       className={`group flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-white/[0.10] bg-gradient-to-b from-[#1b1816] to-[#121110] shadow-[0_14px_34px_rgba(0,0,0,0.30)] transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#FF6321]/45 hover:shadow-[0_18px_42px_rgba(0,0,0,0.4)] ${!product.isAvailable ? 'opacity-65' : ''}`}
     >
-      <div className="relative aspect-[1/1] w-full overflow-hidden bg-[#0B0B0C]">
+      <div className="relative aspect-[16/10] max-h-56 w-full overflow-hidden bg-[#0B0B0C] sm:aspect-[4/3] sm:max-h-72">
         <ProductVisual
           src={product.imageUrl}
           alt={tText(product.name, lang)}
