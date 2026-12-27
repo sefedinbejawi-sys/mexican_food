@@ -184,6 +184,56 @@ export function subscribeProducts(
   }, onData, onError);
 }
 
+export function subscribePublicMenuCatalog(
+  onData: (value: { categories: Category[]; products: Product[] }) => void,
+  onError?: (error: unknown) => void,
+): Unsubscribe {
+  let active = true;
+  const refresh = async () => {
+    const { data, error } = await supabase
+      .from('menu_catalog')
+      .select('*')
+      .order('display_order', { ascending: true });
+    if (error) {
+      if (active) onError?.(error);
+      return;
+    }
+    if (!active) return;
+    const rows = (data || []) as Row[];
+    const categories = rows.map((row) => mapCategory({
+      ...row,
+      name: row.category_name,
+      description: row.category_description,
+      image_url: row.category_image,
+      is_active: true,
+    }));
+    const products = rows.flatMap((row) =>
+      ((row.products || []) as Row[]).map((product) =>
+        mapProduct({
+          ...product,
+          category_id: product.category_id || row.id,
+          category_legacy_id: product.category_legacy_id || row.slug,
+        }),
+      ),
+    );
+    onData({ categories, products });
+  };
+  void refresh();
+  const channel = supabase
+    .channel('mf39-public-menu-catalog')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'categories' }, () => void refresh())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => void refresh())
+    .subscribe((status) => {
+      if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+        onError?.(new Error('تعذر الاتصال بالتحديثات الفورية لقائمة الطعام.'));
+      }
+    });
+  return () => {
+    active = false;
+    void supabase.removeChannel(channel);
+  };
+}
+
 export function subscribePromotions(
   onData: (promotions: Promotion[]) => void,
   onError?: (error: unknown) => void,
