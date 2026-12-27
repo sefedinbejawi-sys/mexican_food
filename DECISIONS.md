@@ -56,9 +56,8 @@
 - تفاصيل الطلب تعرض كل بند بوضوح مع الكمية والسعر وملاحظات الزبون، مع الإبقاء على مصدر البيانات والصلاحيات الحالية.
 
 
-## Arabic-first product content and visitor language
-- Product editors enter the product name, description, and ingredient summary in Arabic only.
-- On product save, the authenticated owner/admin calls the protected Supabase Edge Function `translate-product`, which generates French and English text with Gemini and stores all three language variants in the existing JSONB fields. No schema migration is required.
-- Translation is server-side; the Gemini API key must be stored as a Supabase Edge Function secret named `GEMINI_API_KEY`, never in a VITE_ variable or browser code.
-- The public menu chooses a saved visitor language when available; otherwise it detects the browser's preferred language (Arabic, French, or English). The visitor can override it with the existing language switcher, and the choice is remembered locally.
-- Arabic remains the fallback for unsupported browser languages. The existing language switcher and RTL/LTR behavior remain authoritative.
+## Product content without automatic translation
+- Product name, description, and ingredient summary are entered directly in Arabic from the admin product editor.
+- Saving a product writes directly to Supabase; it does not call Gemini or any translation Edge Function.
+- Existing French and English values are preserved when an administrator edits Arabic fields. New products leave those translations empty; menu language fallback remains responsible for displaying available content.
+- Visitor language detection and the existing language switcher remain unchanged.

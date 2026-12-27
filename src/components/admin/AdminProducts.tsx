@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Edit2, Plus, Trash2, Upload, X } from 'lucide-react';
 import { ADMIN_STRINGS } from '../../i18n/adminTranslations';
 import { formatDZD, tText } from '../../i18n/translations';
-import { deleteProduct, saveProduct, translateProductContent, uploadImageAsset } from '../../services/supabaseService';
+import { deleteProduct, saveProduct, uploadImageAsset } from '../../services/supabaseService';
 import type { AdminActor, Category, Language, Product, ProductExtra, ProductIngredient, ProductVariant } from '../../types/restaurant';
 import { ProductVisual } from '../common/ProductVisual';
 
@@ -119,8 +119,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
     setSaving(true);
     setErr(null);
     try {
-      const translated = await translateProductContent(editing);
-      await saveProduct(translated, isNew, user);
+      await saveProduct(editing, isNew, user);
       setEditing(null);
     } catch (error) {
       setErr(error instanceof Error ? error.message : 'Failed to save product');
@@ -429,10 +428,10 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
             {err && <div className="text-xs text-[#E53935] bg-[#E53935]/10 p-3 rounded-xl">{err}</div>}
 
             <div className="space-y-3 rounded-xl border border-[#D4AF37]/25 bg-[#D4AF37]/5 p-3">
-              <div className="text-xs font-semibold text-[#D4AF37]">اكتب بالعربية فقط — ستُترجم النصوص تلقائياً إلى الفرنسية والإنجليزية</div>
-              <div><label className="mb-1 block text-xs text-[#BDBDBD]">اسم الوجبة بالعربية</label><input required dir="rtl" value={editing.name.ar} onChange={(e) => setEditing({ ...editing, name: { ar: e.target.value, fr: '', en: '' } })} placeholder="مثال: تاكو الدجاج" className="w-full min-h-[44px] rounded-xl bg-[#101010] border border-white/10 px-3 text-sm text-white" /></div>
-              <div><label className="mb-1 block text-xs text-[#BDBDBD]">وصف الوجبة بالعربية</label><textarea required dir="rtl" rows={3} value={editing.description.ar} onChange={(e) => setEditing({ ...editing, description: { ar: e.target.value, fr: '', en: '' } })} placeholder="اكتب وصف الوجبة..." className="w-full rounded-xl bg-[#101010] border border-white/10 px-3 py-3 text-sm text-white" /></div>
-              <div><label className="mb-1 block text-xs text-[#BDBDBD]">المكونات بالعربية (افصل بينها بفاصلة)</label><textarea dir="rtl" rows={2} value={ingredientField(editing.ingredients, 'ar')} onChange={(e) => setEditing({ ...editing, ingredients: { ar: e.target.value, fr: '', en: '' } })} placeholder="دجاج، خس، طماطم، جبن، صلصة..." className="w-full rounded-xl bg-[#101010] border border-white/10 px-3 py-3 text-sm text-white" /></div>
+              <div className="text-xs font-semibold text-[#D4AF37]">أدخل بيانات المنتج مباشرة. لا توجد ترجمة تلقائية.</div>
+              <div><label className="mb-1 block text-xs text-[#BDBDBD]">اسم الوجبة بالعربية</label><input required dir="rtl" value={editing.name.ar} onChange={(e) => setEditing({ ...editing, name: { ...editing.name, ar: e.target.value } })} placeholder="مثال: تاكو الدجاج" className="w-full min-h-[44px] rounded-xl bg-[#101010] border border-white/10 px-3 text-sm text-white" /></div>
+              <div><label className="mb-1 block text-xs text-[#BDBDBD]">وصف الوجبة بالعربية</label><textarea required dir="rtl" rows={3} value={editing.description.ar} onChange={(e) => setEditing({ ...editing, description: { ...editing.description, ar: e.target.value } })} placeholder="اكتب وصف الوجبة..." className="w-full rounded-xl bg-[#101010] border border-white/10 px-3 py-3 text-sm text-white" /></div>
+              <div><label className="mb-1 block text-xs text-[#BDBDBD]">المكونات بالعربية (افصل بينها بفاصلة)</label><textarea dir="rtl" rows={2} value={ingredientField(editing.ingredients, 'ar')} onChange={(e) => setEditing({ ...editing, ingredients: { ...(typeof editing.ingredients === 'string' ? { ar: editing.ingredients } : editing.ingredients), ar: e.target.value } })} placeholder="دجاج، خس، طماطم، جبن، صلصة..." className="w-full rounded-xl bg-[#101010] border border-white/10 px-3 py-3 text-sm text-white" /></div>
             </div>
 
             <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-4 gap-3">
