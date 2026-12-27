@@ -1,15 +1,15 @@
 {
   "id": "/",
-  "name": "MEXICAN FOOD 39 – لوحة النادل",
-  "short_name": "MF39 النادل",
-  "description": "تطبيق النادل لاستلام طلبات المطعم",
-  "start_url": "/waiter",
+  "name": "MEXICAN FOOD 39 – تطبيق النادل",
+  "short_name": "MF39 Waiter",
+  "description": "تطبيق النادل لاستلام وإدارة طلبات المطعم",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#101010",
-  "theme_color": "#101010",
+  "background_color": "#031b10",
+  "theme_color": "#087331",
   "icons": [
-    {"src": "/mf39-waiter-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {"src": "/mf39-waiter-app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
