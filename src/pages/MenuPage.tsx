@@ -120,9 +120,9 @@ export const MenuPage: React.FC = () => {
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_20%,rgba(232,74,39,0.16),transparent_45%)]" />
           <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-between px-6 pb-10 pt-14 sm:px-10">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[10px] font-semibold tracking-[0.18em] text-white/65">
-                {tableResolution.status === 'active' ? 'TABLE SERVICE' : 'WELCOME'}
-              </span>
+              {tableResolution.status === 'active' && (
+                <span className="text-[10px] font-semibold tracking-[0.18em] text-white/65">TABLE SERVICE</span>
+              )}
               <div className="flex items-center gap-2">
                 {tableResolution.status === 'active' && (
                   <span className="rounded-full border border-white/20 bg-black/30 px-4 py-2 text-xs text-white/85 backdrop-blur-md">
