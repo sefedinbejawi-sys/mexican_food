@@ -54,3 +54,11 @@
 - تطبيق الإدارة يحتفظ بهوية منفصلة وأيقونة خاصة به؛ لكل تطبيق manifest واسم اختصار مستقل.
 - تعرض بطاقة الطلب صورة المنتج الحقيقية من جدول products عند توفرها؛ عند غياب الصورة تظهر حالة بديلة أنيقة ولا تُنشأ صورة وهمية.
 - تفاصيل الطلب تعرض كل بند بوضوح مع الكمية والسعر وملاحظات الزبون، مع الإبقاء على مصدر البيانات والصلاحيات الحالية.
+
+
+## Arabic-first product content and visitor language
+- Product editors enter the product name, description, and ingredient summary in Arabic only.
+- On product save, the authenticated owner/admin calls the protected Supabase Edge Function `translate-product`, which generates French and English text with Gemini and stores all three language variants in the existing JSONB fields. No schema migration is required.
+- Translation is server-side; the Gemini API key must be stored as a Supabase Edge Function secret named `GEMINI_API_KEY`, never in a VITE_ variable or browser code.
+- The public menu chooses a saved visitor language when available; otherwise it detects the browser's preferred language (Arabic, French, or English). The visitor can override it with the existing language switcher, and the choice is remembered locally.
+- Arabic remains the fallback for unsupported browser languages. The existing language switcher and RTL/LTR behavior remain authoritative.
