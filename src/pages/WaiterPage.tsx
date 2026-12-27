@@ -8,7 +8,7 @@ type OrderRow = {
   id: string; order_number: number; table_id: string; waiter_id: string | null;
   status: OrderStatus; total: number; customer_note: string | null; created_at: string;
 };
-type ItemRow = { id: string; order_id: string; product_name: Record<string,string>; quantity: number; line_total: number; note: string | null };
+type ItemRow = { id: string; order_id: string; product_id?: string | null; product_name: Record<string,string>; quantity: number; line_total: number; note: string | null; imageUrl?: string | null };
 type WaiterOrder = OrderRow & { items: ItemRow[]; tableCode: string };
 
 const statusText: Record<OrderStatus,string> = {
@@ -109,8 +109,12 @@ export const WaiterPage: React.FC = () => {
         tableIds.length?supabase.from('restaurant_tables').select('id,code,table_number').in('id',tableIds):Promise.resolve({data:[],error:null} as any),
       ]);
       if(itemError)throw itemError;if(tableError)throw tableError;
+      const productIds=[...new Set((itemRows||[]).map((it:any)=>it.product_id).filter(Boolean))];
+      const {data:productRows,error:productError}=productIds.length?await supabase.from('products').select('id,image_url').in('id',productIds):{data:[],error:null} as any;
+      if(productError)throw productError;
+      const imageMap=new Map((productRows||[]).map((p:any)=>[p.id,p.image_url]));
       const tableMap=new Map((tableRows||[]).map((t:any)=>[t.id,t.code||String(t.table_number)]));
-      const mapped=(orderRows||[]).map((o:any)=>({...o,items:(itemRows||[]).filter((it:any)=>it.order_id===o.id),tableCode:(tableMap.get(o.table_id)==='WALKIN' ? 'بدون طاولة' : tableMap.get(o.table_id))||'—'}));
+      const mapped=(orderRows||[]).map((o:any)=>({...o,items:(itemRows||[]).filter((it:any)=>it.order_id===o.id).map((it:any)=>({...it,imageUrl:it.product_id?imageMap.get(it.product_id)||null:null})),tableCode:(tableMap.get(o.table_id)==='WALKIN' ? 'بدون طاولة' : tableMap.get(o.table_id))||'—'}));
       const nextIds=new Set(mapped.map((o:any)=>o.id));
       if(firstLoad.current){knownOrders.current=nextIds;firstLoad.current=false;}
       else{
@@ -236,8 +240,11 @@ export const WaiterPage: React.FC = () => {
         <div><p className="font-mono-num text-2xl font-black">#{o.order_number}</p><p className={`text-sm ${o.tableCode==='بدون طاولة'?'text-emerald-300':'text-[#D4AF37]'}`}>{o.tableCode==='بدون طاولة'?'طلب حضوري · بدون طاولة':`الطاولة ${o.tableCode}`}</p><span className="mt-2 inline-flex rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-white/80">{statusText[o.status]}</span></div>
         <p className="font-mono-num font-bold text-[#E84A27]">{Number(o.total).toLocaleString('fr-DZ')} دج</p>
       </div>
-      <div className="space-y-2 border-t border-white/10 pt-3">
-        {o.items.map(it=><div key={it.id} className="flex justify-between gap-3 text-sm"><span>{it.product_name?.ar||it.product_name?.fr||it.product_name?.en||'طبق'} × {it.quantity}{it.note&&<small className="block text-white/45">{it.note}</small>}</span><span className="shrink-0 text-white/65">{Number(it.line_total).toLocaleString('fr-DZ')} دج</span></div>)}
+      <div className="space-y-3 border-t border-white/[.08] pt-4">
+        {o.items.map(it=><div key={it.id} className="flex gap-3 rounded-2xl border border-white/[.06] bg-black/20 p-2.5">
+          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#2b211b]">{it.imageUrl?<img src={it.imageUrl} alt={it.product_name?.ar||'صورة الوجبة'} loading="lazy" className="h-full w-full object-cover"/>:<div className="grid h-full place-items-center text-[#D4AF37]/50"><ChefHat className="h-6 w-6"/></div>}</div>
+          <div className="min-w-0 flex-1"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><p className="font-bold leading-6">{it.product_name?.ar||it.product_name?.fr||it.product_name?.en||'طبق'}</p><p className="mt-1 text-xs text-[#D4AF37]">الكمية: {it.quantity}</p></div><span className="shrink-0 text-sm font-bold text-white">{Number(it.line_total).toLocaleString('fr-DZ')} دج</span></div>{it.note&&<p className="mt-2 rounded-lg bg-white/[.05] px-2.5 py-2 text-xs leading-5 text-white/65">ملاحظات وتعديلات: {it.note}</p>}</div>
+        </div>)}
       </div>
       {o.customer_note&&<p className="text-xs text-white/60">ملاحظة: {o.customer_note}</p>}
       <div className="grid grid-cols-2 gap-2">
@@ -248,12 +255,12 @@ export const WaiterPage: React.FC = () => {
   );
 
   return(
-    <main className="min-h-dvh bg-[#101010] p-4 text-white sm:p-6">
-      <header className="mx-auto mb-5 flex max-w-5xl items-center justify-between gap-3">
-        <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#E84A27]/20"><ChefHat className="text-[#D4AF37]"/></div><div><h1 className="text-xl font-black">طلبات المطعم</h1><p className="text-xs text-white/50">واجهة النادل · داخل المطعم فقط</p></div></div>
+    <main className="min-h-dvh bg-[radial-gradient(ellipse_at_top,rgba(232,74,39,.10),transparent_38%),#0d0c0b] p-3 text-white sm:p-6">
+      <header className="mx-auto mb-6 flex max-w-6xl items-center justify-between gap-3 rounded-3xl border border-white/[.07] bg-[#171412]/90 p-4 shadow-2xl shadow-black/20 backdrop-blur-xl">
+        <div className="flex items-center gap-3"><img src="/mf39-waiter-icon.svg" alt="شعار تطبيق النادل" className="h-14 w-14 rounded-2xl border border-[#D4AF37]/30 bg-[#17120F] p-1.5 shadow-lg"/><div><p className="text-[10px] font-bold tracking-[.22em] text-[#D4AF37]">MF39 · SERVICE</p><h1 className="text-xl font-black">مركز خدمة النادل</h1><p className="text-xs text-white/50">إدارة الطلبات داخل المطعم</p></div></div>
         <div className="flex flex-wrap items-center justify-end gap-2"><PWAInstallButton app="waiter" /><button onClick={()=>void refresh()} className="grid min-h-11 min-w-11 place-items-center rounded-xl bg-white/10" aria-label="تحديث"><RefreshCw className="h-4 w-4"/></button><button onClick={()=>void supabase.auth.signOut()} className="grid min-h-11 min-w-11 place-items-center rounded-xl bg-white/10" aria-label="خروج"><LogOut className="h-4 w-4"/></button></div>
       </header>
-      <section className="mx-auto max-w-5xl space-y-5">
+      <section className="mx-auto max-w-6xl space-y-6">
         <div className="flex flex-wrap gap-2">
           <button onClick={()=>void enableSound()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-bold">{soundEnabled?<Volume2 className="h-4 w-4 text-[#E84A27]"/>:<VolumeX className="h-4 w-4"/>}{soundEnabled?'التنبيهات مفعّلة':'تفعيل التنبيهات الفورية'}</button>
           <button onClick={()=>setScannerOpen(v=>!v)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-bold"><ScanLine className="h-4 w-4"/>مسح QR الطلب</button>

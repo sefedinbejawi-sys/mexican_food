@@ -1,5 +1,5 @@
 {
-  "id": "/admin",
+  "id": "/",
   "name": "MEXICAN FOOD 39 – لوحة التحكم",
   "short_name": "MF39 الإدارة",
   "description": "تطبيق إدارة المطعم",
@@ -10,6 +10,6 @@
   "background_color": "#101010",
   "theme_color": "#101010",
   "icons": [
-    {"src": "/mf39-waiter-admin.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {"src": "/mf39-admin-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
