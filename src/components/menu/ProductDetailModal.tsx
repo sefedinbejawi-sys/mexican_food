@@ -146,7 +146,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             )}
             <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-b from-black/45 via-transparent to-black/10" />
           </div>
-          <div className={`absolute inset-x-0 ${images.length ? "top-[40dvh] sm:top-[46dvh]" : "top-[22dvh] sm:top-[26dvh]"} bottom-0 z-[2] pointer-events-none bg-gradient-to-b from-transparent via-[#090909]/45 to-[#090909]" />
+          <div className={`absolute inset-x-0 ${images.length ? "top-[40dvh] sm:top-[46dvh]" : "top-[22dvh] sm:top-[26dvh]"} bottom-0 z-[2] pointer-events-none bg-gradient-to-b from-transparent via-[#090909]/45 to-[#090909]`} />
           <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-32 bg-gradient-to-b from-black/45 to-transparent" />
           <div className="absolute top-[max(1rem,env(safe-area-inset-top))] inset-x-4 flex items-center justify-between">
             <button
