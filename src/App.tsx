@@ -33,14 +33,16 @@ export default function App() {
             {isAdminHost ? (
               <Routes>
                 <Route path="/offline" element={<OfflinePage />} />
-                <Route path="/admin" element={<AdminPage />} />
-                <Route path="*" element={<Navigate to="/admin" replace />} />
+                <Route path="/" element={<AdminPage />} />
+                <Route path="/admin" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             ) : isWaiterHost ? (
               <Routes>
                 <Route path="/offline" element={<OfflinePage />} />
-                <Route path="/waiter" element={<WaiterPage />} />
-                <Route path="*" element={<Navigate to="/waiter" replace />} />
+                <Route path="/" element={<WaiterPage />} />
+                <Route path="/waiter" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             ) : (
               <Routes>
