@@ -1,5 +1,5 @@
 {
-  "id": "/waiter",
+  "id": "/",
   "name": "MEXICAN FOOD 39 – لوحة النادل",
   "short_name": "MF39 النادل",
   "description": "تطبيق النادل لاستلام طلبات المطعم",
@@ -10,6 +10,6 @@
   "background_color": "#101010",
   "theme_color": "#101010",
   "icons": [
-    {"src": "/mf39-waiter-admin.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {"src": "/mf39-waiter-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }
