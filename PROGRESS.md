@@ -92,3 +92,11 @@
 - [x] إنشاء شعار/أيقونة مستقلة للنادل وأخرى للإدارة، وتخصيص manifest لكل تطبيق.
 - [ ] فحص TypeScript وProduction build وCI، ثم مراجعة Preview قبل الدمج والنشر.
 - لم يتم تعديل قاعدة بيانات Supabase أو حذف أي بيانات.
+
+
+## Arabic-first menu translation (in progress)
+- Added an Arabic-only product name/description/ingredient editor.
+- Added protected `translate-product` Supabase Edge Function using Gemini 2.5 Flash; JWT verification and owner/admin role validation are enabled.
+- Added client integration to translate on product save and persist Arabic/French/English variants in existing fields.
+- Added browser-language detection and persistent visitor language selection.
+- Deployment requirement: set Supabase Edge Function secret `GEMINI_API_KEY`. The function is deployed and active, but translation calls will return 503 until this secret is configured.
