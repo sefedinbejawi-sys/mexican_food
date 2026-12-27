@@ -80,8 +80,12 @@ const LEGACY_CART_KEY = 'mf39_cart_v1';
 const LEGACY_LAST_ORDER_KEY = 'mf39_last_order_v1';
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Always start the app in Arabic; language switching applies to the current session.
-  const [lang, setLangState] = useState<Language>('ar');
+  // Restore a visitor choice, or infer the preferred browser language.
+  const [lang, setLangState] = useState<Language>(() => {
+    try { const saved = localStorage.getItem('mf39_language'); if (saved === 'ar' || saved === 'fr' || saved === 'en') return saved; } catch { /* storage unavailable */ }
+    const preferred = (navigator.languages?.[0] || navigator.language || 'ar').toLowerCase();
+    return preferred.startsWith('fr') ? 'fr' : preferred.startsWith('en') ? 'en' : 'ar';
+  });
 
   const [dbSettings, setDbSettings] = useState<RestaurantSettings | null>(null);
   const [dbCategories, setDbCategories] = useState<Category[]>([]);
@@ -110,6 +114,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const setLang = (next: Language) => {
     setLangState(next);
+    try { localStorage.setItem('mf39_language', next); } catch { /* storage unavailable */ }
   };
 
   useEffect(() => {

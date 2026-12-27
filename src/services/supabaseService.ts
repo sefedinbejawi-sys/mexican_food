@@ -388,6 +388,15 @@ export async function uploadImageAsset(
   return data.publicUrl;
 }
 
+// Arabic-first product copy is translated by a protected Supabase Edge Function.
+export async function translateProductContent<T extends { name: { ar: string; fr?: string; en?: string }; description: { ar: string; fr?: string; en?: string }; ingredients?: unknown }>(product: T): Promise<T> {
+  const rawIngredients = typeof product.ingredients === 'string' ? product.ingredients : (product.ingredients as any)?.ar || '';
+  const { data, error } = await supabase.functions.invoke('translate-product', { body: { name: product.name.ar, description: product.description.ar, ingredients: rawIngredients } });
+  fail(error, 'تعذرت ترجمة بيانات الوجبة. تحقق من إعداد خدمة الترجمة ثم أعد المحاولة.');
+  if (!data?.name?.fr || !data?.name?.en || !data?.description?.fr || !data?.description?.en) throw new Error('لم تُرجع خدمة الترجمة جميع النصوص المطلوبة.');
+  return { ...product, name: { ar: product.name.ar.trim(), fr: data.name.fr, en: data.name.en }, description: { ar: product.description.ar.trim(), fr: data.description.fr, en: data.description.en }, ingredients: { ar: rawIngredients, fr: data.ingredients?.fr || '', en: data.ingredients?.en || '' } };
+}
+
 // --- Products ---
 
 export async function saveProduct(
