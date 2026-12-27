@@ -21,19 +21,37 @@ const RouteFallback = () => (
 );
 
 export default function App() {
+  const hostname = window.location.hostname.toLowerCase();
+  const isAdminHost = hostname === 'admin.mexican-food39.myeloued.com';
+  const isWaiterHost = hostname === 'waiter.mexican-food39.myeloued.com';
+
   return (
     <ErrorBoundary>
       <AppProvider>
         <BrowserRouter>
           <Suspense fallback={<RouteFallback />}>
-            <Routes>
-              <Route path="/" element={<Navigate to="/menu" replace />} />
-              <Route path="/menu" element={<MenuPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="/waiter" element={<WaiterPage />} />
-              <Route path="/offline" element={<OfflinePage />} />
-              <Route path="*" element={<Navigate to="/menu" replace />} />
-            </Routes>
+            {isAdminHost ? (
+              <Routes>
+                <Route path="/offline" element={<OfflinePage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="*" element={<Navigate to="/admin" replace />} />
+              </Routes>
+            ) : isWaiterHost ? (
+              <Routes>
+                <Route path="/offline" element={<OfflinePage />} />
+                <Route path="/waiter" element={<WaiterPage />} />
+                <Route path="*" element={<Navigate to="/waiter" replace />} />
+              </Routes>
+            ) : (
+              <Routes>
+                <Route path="/" element={<Navigate to="/menu" replace />} />
+                <Route path="/menu" element={<MenuPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="/waiter" element={<WaiterPage />} />
+                <Route path="/offline" element={<OfflinePage />} />
+                <Route path="*" element={<Navigate to="/menu" replace />} />
+              </Routes>
+            )}
           </Suspense>
         </BrowserRouter>
       </AppProvider>
