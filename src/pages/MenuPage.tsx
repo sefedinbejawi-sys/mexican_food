@@ -26,8 +26,10 @@ export const MenuPage: React.FC = () => {
   const {
     lang,
     settings,
-    categories,
-    products,
+    categories: adminCategories,
+    products: adminProducts,
+    publicCategories: categories,
+    publicProducts: products,
     loadingData,
     setActiveTableCode,
     resolveTableFromCode,
