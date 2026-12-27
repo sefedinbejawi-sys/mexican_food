@@ -7,6 +7,7 @@ import {
 import {
   subscribeCategories,
   subscribeProducts,
+  subscribePublicMenuCatalog,
   subscribePromotions,
   subscribeSettings,
   subscribeTables,
@@ -39,6 +40,8 @@ interface AppContextValue {
   settings: RestaurantSettings;
   categories: Category[];
   products: Product[];
+  publicCategories: Category[];
+  publicProducts: Product[];
   promotions: Promotion[];
   tables: DiningTable[];
   isDatabaseSeeded: boolean;
@@ -90,6 +93,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [dbSettings, setDbSettings] = useState<RestaurantSettings | null>(null);
   const [dbCategories, setDbCategories] = useState<Category[]>([]);
   const [dbProducts, setDbProducts] = useState<Product[]>([]);
+  const [publicCategories, setPublicCategories] = useState<Category[]>([]);
+  const [publicProducts, setPublicProducts] = useState<Product[]>([]);
   const [dbPromotions, setDbPromotions] = useState<Promotion[]>([]);
   const [dbTables, setDbTables] = useState<DiningTable[]>([]);
   const [loadingData, setLoadingData] = useState(true);
@@ -198,8 +203,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let catsDone = false;
     let prodsDone = false;
     let tablesDone = false;
+    let publicMenuDone = false;
     const maybeSettle = () => {
-      if (settingsDone && catsDone && prodsDone && tablesDone) {
+      if (settingsDone && catsDone && prodsDone && tablesDone && publicMenuDone) {
         setLoadingData(false);
       }
     };
@@ -238,6 +244,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       },
     );
     const u4 = subscribePromotions(setDbPromotions, () => {});
+    const u6 = subscribePublicMenuCatalog(
+      ({ categories: nextCategories, products: nextProducts }) => {
+        setPublicCategories(nextCategories);
+        setPublicProducts(nextProducts);
+        publicMenuDone = true;
+        maybeSettle();
+      },
+      () => {
+        publicMenuDone = true;
+        maybeSettle();
+      },
+    );
+
     const u5 = subscribeTables(
       (tbls) => {
         setDbTables(tbls);
@@ -259,6 +278,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       u3();
       u4();
       u5();
+      u6();
     };
   }, []);
 
@@ -377,6 +397,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         settings,
         categories,
         products,
+        publicCategories,
+        publicProducts,
         promotions,
         tables,
         isDatabaseSeeded,
