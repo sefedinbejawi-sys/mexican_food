@@ -22,15 +22,15 @@ export const ProductReels: React.FC<Props> = ({ products, lang, onSelect }) => {
       <div className="mf39-reels-viewport">
         {products.map((product, index) => (
           <article key={product.id} className="mf39-reels-feed__card group relative isolate">
-            <div className="absolute inset-0 -z-20">
+            <button type="button" onClick={() => onSelect(product)} disabled={!product.isAvailable} aria-label={`${lang === 'ar' ? 'اختر طبق' : lang === 'fr' ? 'Choisir le plat' : 'Choose dish'}: ${tText(product.name, lang)}`} className="absolute inset-0 z-0 h-full w-full cursor-pointer disabled:cursor-not-allowed" >
               <ProductVisual src={product.imageUrl} alt={tText(product.name, lang)} categoryId={product.categoryId} className="!h-full !w-full" />
-            </div>
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/45 to-black/5" />
-            <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
+            </button>
+            <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black via-black/45 to-black/5" />
+            <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between p-4">
               <span className="rounded-full border border-white/20 bg-black/45 px-3 py-1.5 text-[11px] font-bold text-white/85 backdrop-blur">{String(index + 1).padStart(2, '0')} / {String(products.length).padStart(2, '0')}</span>
               {product.spicyLevel > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-[#A63D2B]/90 px-3 py-1.5 text-xs font-bold text-white"><Flame className="h-3.5 w-3.5" />{product.spicyLevel}/3</span>}
             </div>
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+            <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-7">
               <p className="mb-2 text-[10px] font-bold tracking-[.18em] text-[#F1C66D]">{lang === 'ar' ? 'من قائمة المطعم' : lang === 'fr' ? 'À LA CARTE' : 'ON THE MENU'}</p>
               <h3 className="line-clamp-2 text-3xl font-black leading-tight text-white sm:text-4xl">{tText(product.name, lang)}</h3>
               <p className="mt-2 line-clamp-3 text-sm leading-6 text-white/75">{tText(product.description, lang)}</p>
