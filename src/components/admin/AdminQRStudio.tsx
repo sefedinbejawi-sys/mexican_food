@@ -18,6 +18,21 @@ interface AdminQRStudioProps {
 }
 
 const MEXICAN_QR_DARK = '#174D35';
+const PUBLIC_MENU_ORIGIN = 'https://mexican-food39.myeloued.com';
+
+function safeQrBaseUrl(candidate: string | null | undefined): string {
+  if (!candidate) return PUBLIC_MENU_ORIGIN;
+  try {
+    const parsed = new URL(candidate);
+    const host = parsed.hostname.toLowerCase();
+    if (host === 'admin.mexican-food39.myeloued.com' || host === 'waiter.mexican-food39.myeloued.com') {
+      return PUBLIC_MENU_ORIGIN;
+    }
+    return parsed.origin;
+  } catch {
+    return PUBLIC_MENU_ORIGIN;
+  }
+}
 
 function createMexicanQrCanvas(value: string, size: number): HTMLCanvasElement {
   const qr = QRCode.create(value, { errorCorrectionLevel: 'H' });
@@ -179,10 +194,8 @@ export const AdminQRStudio: React.FC<AdminQRStudioProps> = ({
   const displayTables = liveTables.length > 0 ? liveTables : tables;
   const [baseUrl, setBaseUrl] = useState<string>(() => {
     const saved = localStorage.getItem('mf39_qr_base_url');
-    if (saved && !(saved.includes('localhost') && !window.location.origin.includes('localhost'))) {
-      return saved;
-    }
-    return window.location.origin;
+    // QR codes must always open the public customer menu, never the admin/waiter app.
+    return safeQrBaseUrl(saved);
   });
   const [newCode, setNewCode] = useState('');
   const [newZone, setNewZone] = useState('Main Hall');
@@ -541,12 +554,12 @@ export const AdminQRStudio: React.FC<AdminQRStudioProps> = ({
             dir="ltr"
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
-            placeholder="https://mexicanfood39.com"
+            placeholder="https://mexican-food39.myeloued.com"
             className="flex-1 min-h-[44px] rounded-xl bg-[#101010] border border-white/10 px-3 text-xs text-white font-mono-num"
           />
           <button
             type="button"
-            onClick={() => setBaseUrl(window.location.origin)}
+            onClick={() => setBaseUrl(PUBLIC_MENU_ORIGIN)}
             className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-[#101010] border border-white/10 text-xs text-[#BDBDBD] hover:text-white cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5 shrink-0" /> {t.resetOrigin}
