@@ -570,7 +570,7 @@ export async function submitDineInOrder(tableToken: string, items: import('../ty
     productId: item.product.id, quantity: item.quantity, variantId: item.variant?.id || null,
     extraIds: item.selectedExtras.map((extra) => extra.id),
     removedIngredients: (item.removedIngredients || []).map((ingredient) => ({ name: ingredient.name })),
-    note: item.instructions.slice(0, 200),
+    note: item.instructions.slice(0, 300),
   }));
   const { data, error } = await supabase.rpc('submit_dine_in_order', {
     p_table_token: tableToken, p_items: payload, p_idempotency_key: idempotencyKey, p_customer_note: null,
