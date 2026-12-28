@@ -95,6 +95,7 @@ export const MenuPage: React.FC = () => {
   // Prefer the cover image configured by the admin; use a product photo only as a fallback.
   const welcomeImage = settings.coverImageUrl || products.find((product) => product.imageUrl)?.imageUrl;
   const welcomeCopy = tText(settings.welcomeMessage, lang);
+  const whatsappHref = settings.whatsappUrl || 'https://wa.me/213778797916';
 
   const getCategoryName = (catId: string) => {
     const c = categories.find((x) => x.id === catId);
@@ -151,12 +152,7 @@ export const MenuPage: React.FC = () => {
                     ? 'Découvrez nos plats, composez vos envies et profitez d’un moment plein de saveurs.'
                     : 'Explore our dishes, make them your own, and enjoy a moment full of flavor.')}
               </p>
-              <div className="mt-5 flex items-center gap-2.5">
-                {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/35 text-white/85 backdrop-blur transition hover:border-[#E1306C] hover:text-white"><Instagram className="h-4 w-4" /></a>}
-                {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/35 text-white/85 backdrop-blur transition hover:border-[#1877F2] hover:text-white"><Facebook className="h-4 w-4" /></a>}
-                {settings.whatsappUrl && <a href={settings.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/35 text-white/85 backdrop-blur transition hover:border-[#25D366] hover:text-white"><MessageCircle className="h-4 w-4" /></a>}
-                {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/35 text-white/85 backdrop-blur transition hover:border-white hover:text-white"><Music2 className="h-4 w-4" /></a>}
-              </div>
+
               <button
                 type="button"
                 onClick={() => setMenuStarted(true)}
@@ -340,11 +336,11 @@ export const MenuPage: React.FC = () => {
             <p className="mt-1 text-[#F59E0B]/80">{dict.noOnlineOrderBadge}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2" aria-label="Social media">
-              {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#1877F2]/20 hover:border-[#1877F2]/50 transition-all"><Facebook className="w-5 h-5" /></a>}
-              {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#E1306C]/20 hover:border-[#E1306C]/50 transition-all"><Instagram className="w-5 h-5" /></a>}
-              {settings.whatsappUrl && <a href={settings.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#25D366]/20 hover:border-[#25D366]/50 transition-all"><MessageCircle className="w-5 h-5" /></a>}
-              {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-white/10 transition-all"><Music2 className="w-5 h-5" /></a>}
+            <div className="flex items-center gap-2" aria-label="Social media links">
+              {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#1877F2]/20 hover:border-[#1877F2]/50 transition-all"><Facebook className="w-5 h-5" /></a>}
+              {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#E1306C]/20 hover:border-[#E1306C]/50 transition-all"><Instagram className="w-5 h-5" /></a>}
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp 778 79 79 16" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#25D366]/20 hover:border-[#25D366]/50 transition-all"><MessageCircle className="w-5 h-5" /></a>
+              {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-white/10 transition-all"><Music2 className="w-5 h-5" /></a>}
             </div>
             <span className="text-[11px]">© {new Date().getFullYear()} {settings.restaurantName}. {dict.footerRights}</span>
           </div>
