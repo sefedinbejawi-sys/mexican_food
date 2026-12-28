@@ -276,8 +276,8 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => openEdit(prod)} className="inline-flex min-h-[48px] min-w-[104px] items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/15 px-4 text-sm font-extrabold text-[#F4D36A] hover:bg-[#D4AF37]/25 cursor-pointer" aria-label={lang === 'ar' ? 'تعديل' : t.modalEdit}><Edit2 className="h-5 w-5" /><span>{lang === 'ar' ? 'تعديل' : t.modalEdit}</span></button>
-                  <button type="button" onClick={() => void handleDeleteProduct(prod)} className="inline-flex min-h-[48px] min-w-[104px] items-center justify-center gap-2 rounded-xl border border-[#E53935]/40 bg-[#E53935]/15 px-4 text-sm font-extrabold text-[#FF7773] hover:bg-[#E53935]/25 cursor-pointer" aria-label={lang === 'ar' ? 'حذف' : t.remove}><Trash2 className="h-5 w-5" /><span>{lang === 'ar' ? 'حذف' : t.remove}</span></button>
+                  <button type="button" onClick={() => openEdit(prod)} className="inline-flex min-h-[48px] min-w-[104px] items-center justify-center gap-2 rounded-xl border border-[#F5A623] bg-[#F5A623] px-4 text-sm font-extrabold text-[#171412] shadow-sm hover:bg-[#FFC04D] hover:border-[#FFC04D] cursor-pointer" aria-label={lang === 'ar' ? 'تعديل' : t.modalEdit}><Edit2 className="h-5 w-5" /><span>{lang === 'ar' ? 'تعديل' : t.modalEdit}</span></button>
+                  <button type="button" onClick={() => void handleDeleteProduct(prod)} className="inline-flex min-h-[48px] min-w-[104px] items-center justify-center gap-2 rounded-xl border border-[#C9362B] bg-[#C9362B] px-4 text-sm font-extrabold text-white shadow-sm hover:bg-[#E04438] hover:border-[#E04438] cursor-pointer" aria-label={lang === 'ar' ? 'حذف' : t.remove}><Trash2 className="h-5 w-5" /><span>{lang === 'ar' ? 'حذف' : t.remove}</span></button>
                 </div>
               </div>
             </div>
@@ -358,8 +358,8 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                   </td>
                   <td className="px-5 py-3.5 text-end">
                     <div className="inline-flex items-center gap-2">
-                      <button type="button" onClick={() => openEdit(prod)} className="inline-flex min-h-[48px] min-w-[104px] items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/15 px-4 text-sm font-extrabold text-[#F4D36A] hover:bg-[#D4AF37]/25 cursor-pointer" aria-label={lang === 'ar' ? 'تعديل' : t.modalEdit}><Edit2 className="h-5 w-5" /><span>{lang === 'ar' ? 'تعديل' : t.modalEdit}</span></button>
-                      <button type="button" onClick={() => void handleDeleteProduct(prod)} className="inline-flex min-h-[48px] min-w-[104px] items-center justify-center gap-2 rounded-xl border border-[#E53935]/40 bg-[#E53935]/15 px-4 text-sm font-extrabold text-[#FF7773] hover:bg-[#E53935]/25 cursor-pointer" aria-label={lang === 'ar' ? 'حذف' : t.remove}><Trash2 className="h-5 w-5" /><span>{lang === 'ar' ? 'حذف' : t.remove}</span></button>
+                      <button type="button" onClick={() => openEdit(prod)} className="inline-flex min-h-[48px] min-w-[104px] items-center justify-center gap-2 rounded-xl border border-[#F5A623] bg-[#F5A623] px-4 text-sm font-extrabold text-[#171412] shadow-sm hover:bg-[#FFC04D] hover:border-[#FFC04D] cursor-pointer" aria-label={lang === 'ar' ? 'تعديل' : t.modalEdit}><Edit2 className="h-5 w-5" /><span>{lang === 'ar' ? 'تعديل' : t.modalEdit}</span></button>
+                      <button type="button" onClick={() => void handleDeleteProduct(prod)} className="inline-flex min-h-[48px] min-w-[104px] items-center justify-center gap-2 rounded-xl border border-[#C9362B] bg-[#C9362B] px-4 text-sm font-extrabold text-white shadow-sm hover:bg-[#E04438] hover:border-[#E04438] cursor-pointer" aria-label={lang === 'ar' ? 'حذف' : t.remove}><Trash2 className="h-5 w-5" /><span>{lang === 'ar' ? 'حذف' : t.remove}</span></button>
                     </div>
                   </td>
                 </tr>
@@ -696,7 +696,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#E53935] text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
+                className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#F5A623] text-[#171412] text-sm font-bold cursor-pointer hover:bg-[#FFC04D] disabled:opacity-60"
               >
                 {saving ? t.saving : t.saveProduct}
               </button>
