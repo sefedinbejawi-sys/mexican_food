@@ -128,10 +128,10 @@ export const AdminPromotions: React.FC<AdminPromotionsProps> = ({
               <button
                 type="button"
                 onClick={() => openEdit(promo)}
-                className="min-w-[44px] min-h-[44px] rounded-xl bg-[#101010] border border-white/10 flex items-center justify-center text-[#BDBDBD] hover:text-white cursor-pointer"
+                className="min-w-[104px] min-h-[48px] rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 inline-flex items-center justify-center gap-2 px-3 text-[#F4D36A] cursor-pointer"
                 aria-label={t.modalEdit}
               >
-                <Edit2 className="w-4 h-4" />
+                <Edit2 className="h-5 w-5" /><span className="text-sm font-extrabold">{lang === 'ar' ? 'تعديل' : t.modalEdit}</span>
               </button>
               <button
                 type="button"
@@ -143,10 +143,10 @@ export const AdminPromotions: React.FC<AdminPromotionsProps> = ({
                     setErr(error instanceof Error ? error.message : 'Failed to delete promotion');
                   }
                 }}
-                className="min-w-[44px] min-h-[44px] rounded-xl bg-[#101010] border border-white/10 flex items-center justify-center text-[#BDBDBD] hover:text-[#E53935] cursor-pointer"
+                className="min-w-[104px] min-h-[48px] rounded-xl bg-[#E53935]/15 border border-[#E53935]/40 inline-flex items-center justify-center gap-2 px-3 text-[#FF7773] cursor-pointer"
                 aria-label="Delete promotion"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="h-5 w-5" /><span className="text-sm font-extrabold">{lang === 'ar' ? 'حذف' : t.remove}</span>
               </button>
             </div>
           </div>
