@@ -353,17 +353,30 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           {/* Special Notes for Waiter */}
           <div>
             <label htmlFor="item-instructions" className="block text-sm font-semibold text-white mb-2">
-              {dict.specialInstructions}
+              {lang === 'ar' ? 'أضف لمستك الخاصة' : lang === 'fr' ? 'Votre touche personnelle' : 'Make it your own'}
             </label>
-            <textarea
-              id="item-instructions"
-              rows={2}
-              maxLength={200}
-              value={instructions}
-              onChange={(e) => setInstructions(e.target.value)}
-              placeholder={dict.instructionsPlaceholder}
-              className="w-full rounded-xl bg-[#141414] border border-white/10 px-4 py-2.5 text-sm text-white placeholder:text-[#BDBDBD]/50 focus:outline-none focus:border-[#D4AF37]"
-            />
+            <div className="overflow-hidden rounded-[22px] border border-[#D4AF37]/25 bg-[linear-gradient(145deg,rgba(212,175,55,.10),rgba(232,74,39,.07)_48%,rgba(20,20,20,.96))] p-4 shadow-[0_14px_34px_rgba(0,0,0,.22)] sm:p-5">
+              <div className="mb-3 flex items-start gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 text-lg">✍️</span>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-[#F4D58A]">{lang === 'ar' ? 'كيف تحب أن نحضّر طبقك؟' : lang === 'fr' ? 'Comment souhaitez-vous votre plat ?' : 'How would you like your dish?'}</p>
+                  <p className="mt-1 text-xs leading-5 text-white/55">{lang === 'ar' ? 'اكتب تعليماتك أو لمستك الخاصة، وسيطّلع عليها النادل.' : lang === 'fr' ? 'Écrivez vos préférences, le serveur les verra.' : 'Write your preferences or instructions for the waiter.'}</p>
+                </div>
+              </div>
+              <textarea
+                id="item-instructions"
+                rows={3}
+                maxLength={300}
+                value={instructions}
+                onChange={(e) => setInstructions(e.target.value.slice(0, 300))}
+                placeholder={lang === 'ar' ? 'مثال: الصلصة على الجانب، دون بصل، أريدها حارة...' : lang === 'fr' ? 'Ex. : sauce à part, sans oignons, bien épicé...' : 'E.g. sauce on the side, no onions, extra spicy...'}
+                className="min-h-[104px] w-full resize-y rounded-2xl border border-white/10 bg-[#090909]/70 px-4 py-3.5 text-sm leading-7 text-white placeholder:text-white/35 outline-none transition focus:border-[#D4AF37]/70 focus:ring-2 focus:ring-[#D4AF37]/10"
+              />
+              <div className="mt-2 flex items-center justify-between gap-3">
+                <span className="text-[11px] text-white/45">{lang === 'ar' ? 'اختياري · لا يؤثر على السعر' : lang === 'fr' ? 'Facultatif · sans effet sur le prix' : 'Optional · does not affect the price'}</span>
+                <span className="font-mono-num text-[11px] text-[#D4AF37]">{instructions.length}/300</span>
+              </div>
+            </div>
           </div>
         </div>
 
