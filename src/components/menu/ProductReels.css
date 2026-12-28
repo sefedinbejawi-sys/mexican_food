@@ -95,9 +95,18 @@
     border-radius: 0;
   }
   .mf39-reels-feed__card {
-    height: min(72svh, 680px);
-    min-height: 430px;
+    height: min(68svh, 620px);
+    min-height: 390px;
     border-radius: 1.4rem;
+  }
+  .mf39-reels-feed__visual img {
+    object-position: center 42%;
+  }
+  .mf39-reels-feed__card > div:last-child {
+    padding: 1rem;
+  }
+  .mf39-reels-feed__card h3 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
   }
 }
 @media (prefers-reduced-motion: reduce) {
