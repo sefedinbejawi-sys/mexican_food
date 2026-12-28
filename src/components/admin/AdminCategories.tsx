@@ -202,7 +202,7 @@ export const AdminCategories: React.FC<AdminCategoriesProps> = ({
               <button
                 type="button"
                 onClick={() => openEdit(cat)}
-                className="min-w-[104px] min-h-[48px] rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 inline-flex items-center justify-center gap-2 px-3 text-[#F4D36A] cursor-pointer"
+                className="min-w-[104px] min-h-[48px] rounded-xl bg-[#F5A623] border border-[#F5A623] inline-flex items-center justify-center gap-2 px-3 text-[#171412] shadow-sm hover:bg-[#FFC04D] cursor-pointer"
                 aria-label="Edit"
               >
                 <Edit2 className="h-5 w-5" /><span className="text-sm font-extrabold">{lang === 'ar' ? 'تعديل' : t.modalEdit}</span>
@@ -210,7 +210,7 @@ export const AdminCategories: React.FC<AdminCategoriesProps> = ({
               <button
                 type="button"
                 onClick={() => handleDelete(cat)}
-                className="min-w-[104px] min-h-[48px] rounded-xl bg-[#E53935]/15 border border-[#E53935]/40 inline-flex items-center justify-center gap-2 px-3 text-[#FF7773] cursor-pointer"
+                className="min-w-[104px] min-h-[48px] rounded-xl bg-[#C9362B] border border-[#C9362B] inline-flex items-center justify-center gap-2 px-3 text-white shadow-sm hover:bg-[#E04438] cursor-pointer"
                 aria-label="Delete"
               >
                 <Trash2 className="h-5 w-5" /><span className="text-sm font-extrabold">{lang === 'ar' ? 'حذف' : t.remove}</span>
@@ -389,7 +389,7 @@ export const AdminCategories: React.FC<AdminCategoriesProps> = ({
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#E53935] text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
+                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#F5A623] text-[#171412] text-sm font-bold cursor-pointer hover:bg-[#FFC04D] disabled:opacity-60"
               >
                 {saving ? t.saving : t.save}
               </button>

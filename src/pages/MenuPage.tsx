@@ -95,7 +95,7 @@ export const MenuPage: React.FC = () => {
   // Prefer the cover image configured by the admin; use a product photo only as a fallback.
   const welcomeImage = settings.coverImageUrl || products.find((product) => product.imageUrl)?.imageUrl;
   const welcomeCopy = tText(settings.welcomeMessage, lang);
-  const whatsappHref = settings.whatsappUrl || 'https://wa.me/213778797916';
+  const whatsappHref = 'https://wa.me/213778797916';
 
   const getCategoryName = (catId: string) => {
     const c = categories.find((x) => x.id === catId);
@@ -145,6 +145,12 @@ export const MenuPage: React.FC = () => {
                 <span className="mf39-welcome-screen__title-main">MEXICAN FOOD</span>
                 <span className="mf39-welcome-screen__title-number">39</span>
               </h1>
+              <div className="mt-5 flex items-center gap-3" aria-label="Social media links">
+                {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#1877F2]/50 bg-[#1877F2]/15 text-[#60A5FA] shadow-lg transition hover:bg-[#1877F2]/25"><Facebook className="h-5 w-5" /></a>}
+                {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E1306C]/50 bg-[#E1306C]/15 text-[#FB7185] shadow-lg transition hover:bg-[#E1306C]/25"><Instagram className="h-5 w-5" /></a>}
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp 778 79 79 16" className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#25D366]/50 bg-[#25D366]/15 text-[#4ADE80] shadow-lg transition hover:bg-[#25D366]/25"><MessageCircle className="h-5 w-5" /></a>
+                {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/10 text-white shadow-lg transition hover:bg-white/15"><Music2 className="h-5 w-5" /></a>}
+              </div>
               <p className="mt-5 max-w-md text-base leading-8 text-white/75 sm:text-lg">
                 {welcomeCopy || (lang === 'ar'
                   ? 'اكتشف أطباقنا، اختر نكهاتك المفضلة، ودعنا نحضّر لك تجربة تستحق التذوق.'
@@ -336,12 +342,7 @@ export const MenuPage: React.FC = () => {
             <p className="mt-1 text-[#F59E0B]/80">{dict.noOnlineOrderBadge}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2" aria-label="Social media links">
-              {settings.facebookUrl && <a href={settings.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#1877F2]/20 hover:border-[#1877F2]/50 transition-all"><Facebook className="w-5 h-5" /></a>}
-              {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#E1306C]/20 hover:border-[#E1306C]/50 transition-all"><Instagram className="w-5 h-5" /></a>}
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp 778 79 79 16" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-[#25D366]/20 hover:border-[#25D366]/50 transition-all"><MessageCircle className="w-5 h-5" /></a>
-              {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" className="w-11 h-11 rounded-full bg-white/5 border border-white/10 inline-flex items-center justify-center text-[#BDBDBD] hover:text-white hover:bg-white/10 transition-all"><Music2 className="w-5 h-5" /></a>}
-            </div>
+            
             <span className="text-[11px]">© {new Date().getFullYear()} {settings.restaurantName}. {dict.footerRights}</span>
           </div>
         </div>
